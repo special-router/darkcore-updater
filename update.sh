@@ -17,4 +17,4 @@ if ! grep darkcore-packages /etc/opkg/customfeeds.conf; then
 fi
 
 opkg update
-opkg upgrade geoupdate darkcorerules darkcore-xray
+opkg upgrade geoupdate darkcore-rules darkcore-xray
