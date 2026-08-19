@@ -8,3 +8,10 @@ fi
 
 opkg update
 opkg upgrade geoupdate darkcore-xray darkcore-main dcvpnupd
+
+# Пакеты, которых на устройстве может ещё не быть: upgrade их не ставит, а
+# отсутствующий пакет — не ошибка обновления, поэтому неудача не должна ронять
+# весь прогон и оставлять остальные пакеты необновлёнными.
+for pkg in darkcore-provision; do
+  opkg list-installed | grep -q "^${pkg} " || opkg install "$pkg" || true
+done
